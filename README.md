@@ -24,10 +24,15 @@ Errores: `ExcepcionModbus`, `ErrorTimeout`, `ErrorConexion` y `ErrorProtocolo`, 
 
 ```
 practica1/
-  modbus_tcp.py    biblioteca (CabeceraMBAP, peticiones, ClienteModbusTCP, errores)
-  modbus_cli.py    programa de línea de órdenes
+  modbus_tcp.py          biblioteca (CabeceraMBAP, peticiones, ClienteModbusTCP, errores)
+  modbus_cli.py          programa de línea de órdenes
 pruebas/
-  test_tramas.py   comprueba cada trama TX/RX de ejemplo del guion, sin simulador
+  test_tramas.py         comprueba cada trama TX/RX de ejemplo del guion, sin simulador
+app/                     extra: ventana y ejecutable (no forma parte de la entrega)
+  cliente_modbus_gui.py  ventana con tkinter
+  lanzador.py            entrada del .exe: ventana o modo línea de órdenes
+  LEEME.txt              instrucciones que van dentro del zip del ejecutable
+construir_exe.bat        construye ClienteModbus.exe con PyInstaller
 ```
 
 La carpeta `practica1/` es la que se entrega.
@@ -110,6 +115,38 @@ Valores por defecto: IP `127.0.0.1`, puerto `5020`, unidad `1`, timeout `3` s. L
 - **Excepción**: `leer-holding 9999 2`, o deshabilitar una función en *Comportamiento*.
 - **Timeout**: en *Comportamiento*, atender solo al Unit ID 1 con la política *Descartar*, y usar `--unidad 7`.
 - **Conexión**: `--puerto 5999` (nadie escucha).
+
+## Ejecutable para el laboratorio (extra, fuera de la entrega)
+
+La entrega sigue siendo solo `practica1/`. Además, `ClienteModbus.exe` reúne todo en un programa que
+no necesita Python instalado:
+
+- **Doble clic**: abre una ventana con la conexión (simulador o PLC del laboratorio), las nueve
+  funciones, una tabla con el resultado (dirección, referencia clásica, sin signo, con signo, hex,
+  binario), las tramas TX/RX y el desglose campo a campo de la trama que se seleccione. Las lecturas
+  se pueden repetir cada N ms (sondeo).
+- **Con argumentos**: funciona igual que `modbus_cli.py`, por ejemplo
+  `ClienteModbus.exe --ip 10.172.18.120 --puerto 502 --traza leer-holding 0 5`.
+
+La ventana (`app/cliente_modbus_gui.py`) no implementa Modbus: construye las peticiones con las clases de
+`modbus_tcp.py`, y la red se usa en un hilo aparte para que no se congele durante un timeout.
+
+Construirlo en Windows: doble clic en `construir_exe.bat` (usa el entorno `ur3e` de Miniforge o el Python
+de Windows). Resultado en `dist\ClienteModbus\` y `dist\ClienteModbus.zip`.
+
+### Prueba con el PLC del laboratorio (S7-1500, CPU 1516-3 PN/DP)
+
+- Bloque `MB_SERVER` en el OB1, llamado en cada ciclo. `MB_HOLD_REG` = `"intercambio_datos_modbus".registros_modbus`
+  (`Array[0..100] of Word`, DB3); `CONNECT` = `TCON_IP_v4` con `InterfaceId` 72 (interfaz X2),
+  `ActiveEstablished` = false y `LocalPort` = 502.
+- IP del PLC: 10.172.18.120 (interfaz X2).
+
+| Tabla Modbus | En el S7-1500 | Comprobado |
+|---|---|---|
+| Holding registers 0–100 | `registros_modbus[0..100]` | escribir 1234 → `16#04D2`; registro 101 → excepción 0x02 |
+| Discrete inputs | interruptores %I | lectura |
+| Input registers | entradas analógicas %IW (registro 2 = IW4, potenciómetro) | lectura |
+| Coils | salidas %Q | encender y apagar Q0.0 |
 
 ## Pruebas
 

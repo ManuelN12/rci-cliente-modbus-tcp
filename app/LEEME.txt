@@ -1,0 +1,29 @@
+CLIENTE MODBUS TCP - Manuel Narvaez - Redes de Comunicaciones Industriales (Deusto)
+==================================================================================
+
+No hace falta instalar nada. Descomprimir el zip y usar ClienteModbus.exe.
+
+1) CON VENTANA (doble clic en ClienteModbus.exe)
+   - Arriba, en "Equipo", elegir "PLC laboratorio" o "Simulador", o escribir IP y puerto.
+   - Elegir la funcion, la direccion y la cantidad (o los valores) y pulsar Enviar.
+   - Abajo se ven las tramas TX/RX; al hacer clic en una se ve su desglose campo a campo.
+
+   Equipos:
+     PLC del laboratorio (S7-1500)  IP 10.172.18.120  puerto 502
+     Simulador (en Ubuntu/WSL)      IP 127.0.0.1      puerto 5020
+
+   El portatil tiene que estar en la misma red que el PLC (10.172.18.x, cable de red).
+
+2) COMO LINEA DE ORDENES (igual que modbus_cli.py)
+   Abrir una consola (cmd) en esta carpeta y escribir, por ejemplo:
+
+     ClienteModbus.exe --ip 10.172.18.120 --puerto 502 --traza leer-holding 0 5
+     ClienteModbus.exe --ip 10.172.18.120 --puerto 502 escribir-registro 0 1234
+     ClienteModbus.exe --ip 10.172.18.120 --puerto 502 leer-entradas 0 16
+
+   Sin --ip ni --puerto usa 127.0.0.1:5020 (el simulador).
+
+CUIDADO: en un PLC, los coils son salidas fisicas (%Q). Escribirlos activa lo que haya conectado.
+
+Si Windows avisa con "Windows protegio su PC": Mas informacion -> Ejecutar de todas formas
+(sale porque el ejecutable no esta firmado).

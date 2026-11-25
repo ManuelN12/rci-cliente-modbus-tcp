@@ -9,3 +9,8 @@ SimuladorModbus
 
 # Entregas comprimidas
 *.zip
+
+# Ejecutable (PyInstaller): se genera con construir_exe.bat
+build/
+dist/
+*.spec
