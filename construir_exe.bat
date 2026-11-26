@@ -44,9 +44,13 @@ echo [2/4] Instalando PyInstaller...
 if errorlevel 1 goto error
 
 echo [3/4] Empaquetando (tarda un minuto)...
+rem Si hay un ClienteModbus.exe abierto, Windows no deja borrar dist\ClienteModbus: se cierra antes.
+taskkill /f /im ClienteModbus.exe >nul 2>&1
+timeout /t 1 /nobreak >nul
 %PY% -m PyInstaller --noconfirm --clean --console --name ClienteModbus ^
     --paths practica1 --paths app ^
-    --hidden-import modbus_tcp --hidden-import modbus_cli --hidden-import cliente_modbus_gui ^
+    --hidden-import modbus_tcp --hidden-import modbus_cli --hidden-import comun ^
+    --hidden-import menu_consola --hidden-import cliente_modbus_gui ^
     app\lanzador.py
 if errorlevel 1 goto error
 copy /y app\LEEME.txt dist\ClienteModbus\ >nul

@@ -28,9 +28,11 @@ practica1/
   modbus_cli.py          programa de línea de órdenes
 pruebas/
   test_tramas.py         comprueba cada trama TX/RX de ejemplo del guion, sin simulador
-app/                     extra: ventana y ejecutable (no forma parte de la entrega)
-  cliente_modbus_gui.py  ventana con tkinter
-  lanzador.py            entrada del .exe: ventana o modo línea de órdenes
+app/                     ejecutable ClienteModbus.exe
+  lanzador.py            entrada del .exe: menú, línea de órdenes o ventana
+  menu_consola.py        menú de terminal (lo que abre el doble clic)
+  comun.py               lista de funciones y desglose de tramas (menú y ventana)
+  cliente_modbus_gui.py  interfaz gráfica con tkinter (extra)
   LEEME.txt              instrucciones que van dentro del zip del ejecutable
 construir_exe.bat        construye ClienteModbus.exe con PyInstaller
 ```
@@ -116,23 +118,23 @@ Valores por defecto: IP `127.0.0.1`, puerto `5020`, unidad `1`, timeout `3` s. L
 - **Timeout**: en *Comportamiento*, atender solo al Unit ID 1 con la política *Descartar*, y usar `--unidad 7`.
 - **Conexión**: `--puerto 5999` (nadie escucha).
 
-## Ejecutable para el laboratorio (extra, fuera de la entrega)
+## Ejecutable para el laboratorio
 
-La entrega sigue siendo solo `practica1/`. Además, `ClienteModbus.exe` reúne todo en un programa que
-no necesita Python instalado:
+`ClienteModbus.exe` reúne todo en un programa que no necesita Python instalado:
 
-- **Doble clic**: abre una ventana con la conexión (simulador o PLC del laboratorio), las nueve
-  funciones, una tabla con el resultado (dirección, referencia clásica, sin signo, con signo, hex,
-  binario), las tramas TX/RX y el desglose campo a campo de la trama que se seleccione. Las lecturas
-  se pueden repetir cada N ms (sondeo).
+- **Doble clic**: abre un **menú en la terminal**. Primero se elige el equipo (simulador, PLC del
+  laboratorio u otra IP) y después qué hacer: las nueve funciones (1–9), sondeo de una lectura cada N ms
+  (S), desglose campo a campo de la última trama (D), traza TX/RX (T), cambiar de equipo (C) y salir (0).
+  Todas las peticiones van por la misma conexión, así que el Transaction ID va subiendo.
 - **Con argumentos**: funciona igual que `modbus_cli.py`, por ejemplo
   `ClienteModbus.exe --ip 10.172.18.120 --puerto 502 --traza leer-holding 0 5`.
+- **Extra**: `ClienteModbus.exe gui` (u opción G del menú) abre una interfaz gráfica con lo mismo.
 
-La ventana (`app/cliente_modbus_gui.py`) no implementa Modbus: construye las peticiones con las clases de
-`modbus_tcp.py`, y la red se usa en un hilo aparte para que no se congele durante un timeout.
+El menú (`app/menu_consola.py`) y la ventana (`app/cliente_modbus_gui.py`) no implementan Modbus:
+construyen las peticiones con las clases de `modbus_tcp.py` (lo que comparten está en `app/comun.py`).
 
 Construirlo en Windows: doble clic en `construir_exe.bat` (usa el entorno `ur3e` de Miniforge o el Python
-de Windows). Resultado en `dist\ClienteModbus\` y `dist\ClienteModbus.zip`.
+de Windows; antes pasa las pruebas). Resultado en `dist\ClienteModbus\` y `dist\ClienteModbus.zip`.
 
 ### Prueba con el PLC del laboratorio (S7-1500, CPU 1516-3 PN/DP)
 

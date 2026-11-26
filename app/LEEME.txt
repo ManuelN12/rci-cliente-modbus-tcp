@@ -3,16 +3,22 @@ CLIENTE MODBUS TCP - Manuel Narvaez - Redes de Comunicaciones Industriales (Deus
 
 No hace falta instalar nada. Descomprimir el zip y usar ClienteModbus.exe.
 
-1) CON VENTANA (doble clic en ClienteModbus.exe)
-   - Arriba, en "Equipo", elegir "PLC laboratorio" o "Simulador", o escribir IP y puerto.
-   - Elegir la funcion, la direccion y la cantidad (o los valores) y pulsar Enviar.
-   - Abajo se ven las tramas TX/RX; al hacer clic en una se ve su desglose campo a campo.
-
-   Equipos:
-     PLC del laboratorio (S7-1500)  IP 10.172.18.120  puerto 502
-     Simulador (en Ubuntu/WSL)      IP 127.0.0.1      puerto 5020
-
-   El portatil tiene que estar en la misma red que el PLC (10.172.18.x, cable de red).
+1) MENU (doble clic en ClienteModbus.exe)
+   - Primero se elige el equipo:
+       1. Simulador (Ubuntu/WSL)          127.0.0.1      puerto 5020
+       2. PLC del laboratorio S7-1500     10.172.18.120  puerto 502
+       3. Otro (escribir IP y puerto)
+   - Despues, en el menu:
+       1-4  leer  (coils, entradas discretas, holding registers, input registers)
+       5-9  escribir (un coil, un registro, varios coils, varios registros, leer y escribir)
+       S    sondeo: repetir una lectura cada N ms (Ctrl+C para parar)
+       D    desglose campo a campo de la ultima trama TX/RX
+       T    activar/desactivar la traza TX/RX
+       C    cambiar de equipo
+       G    interfaz grafica (extra)
+       0    salir
+   - Enter acepta el valor entre corchetes. Ctrl+C en una pregunta vuelve al menu.
+   - Todas las peticiones van por la misma conexion: el Transaction ID va subiendo.
 
 2) COMO LINEA DE ORDENES (igual que modbus_cli.py)
    Abrir una consola (cmd) en esta carpeta y escribir, por ejemplo:
@@ -22,7 +28,9 @@ No hace falta instalar nada. Descomprimir el zip y usar ClienteModbus.exe.
      ClienteModbus.exe --ip 10.172.18.120 --puerto 502 leer-entradas 0 16
 
    Sin --ip ni --puerto usa 127.0.0.1:5020 (el simulador).
+   ClienteModbus.exe gui  abre directamente la interfaz grafica.
 
+Para el PLC, el portatil tiene que estar en la misma red (10.172.18.x, cable de red).
 CUIDADO: en un PLC, los coils son salidas fisicas (%Q). Escribirlos activa lo que haya conectado.
 
 Si Windows avisa con "Windows protegio su PC": Mas informacion -> Ejecutar de todas formas
