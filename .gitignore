@@ -6,6 +6,7 @@ __pycache__/
 simulador_modbus
 SimuladorModbus
 *.pdf
+!docs/*.pdf
 
 # Entregas comprimidas
 *.zip
@@ -14,3 +15,6 @@ SimuladorModbus
 build/
 dist/
 *.spec
+
+# Fuente LaTeX de la memoria: solo para generar el PDF (el original está en Overleaf)
+docs/memoria.tex

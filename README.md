@@ -3,6 +3,8 @@
 Práctica 1 de Modbus TCP · Redes de Comunicaciones Industriales · Universidad de Deusto
 **Autor:** Manuel Narváez · **Curso:** 2026–2027
 
+**Memoria:** [docs/Memoria_Cliente_Modbus_Manuel_Narvaez.pdf](docs/Memoria_Cliente_Modbus_Manuel_Narvaez.pdf)
+
 Cliente Modbus TCP completo escrito byte a byte en Python, solo con la biblioteca estándar
 (`socket` y `struct`), sin bibliotecas Modbus. Implementa los niveles básico y avanzado:
 
@@ -35,6 +37,7 @@ app/                     ejecutable ClienteModbus.exe
   cliente_modbus_gui.py  interfaz gráfica con tkinter (extra)
   LEEME.txt              instrucciones que van dentro del zip del ejecutable
 construir_exe.bat        construye ClienteModbus.exe con PyInstaller
+docs/                    memoria en PDF
 ```
 
 La carpeta `practica1/` es la que se entrega.
